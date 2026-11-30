@@ -1,0 +1,223 @@
+{
+  "timestamp": "2026-11-26T16:11:42.046412+00:00",
+  "random_seed": 42,
+  "diabetes_task": {
+    "dataset": "Pima Indians Diabetes Dataset (NIDDK)",
+    "sample_count": 768,
+    "features": [
+      "Pregnancies",
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age"
+    ],
+    "best_model": "LogisticRegression",
+    "comparison": {
+      "RandomForest_Balanced": {
+        "cv_f1_mean": 0.6822680195673775,
+        "cv_f1_std": 0.01919821593870248,
+        "test_accuracy": 0.7207792207792207,
+        "test_precision": 0.582089552238806,
+        "test_recall": 0.7222222222222222,
+        "test_f1": 0.6446280991735537,
+        "test_roc_auc": 0.8227777777777777,
+        "test_pr_auc": 0.7100682358569264,
+        "confusion_matrix": [
+          [
+            72,
+            28
+          ],
+          [
+            15,
+            39
+          ]
+        ]
+      },
+      "RandomForest_Standard": {
+        "cv_f1_mean": 0.6357559943258382,
+        "cv_f1_std": 0.01747809197855488,
+        "test_accuracy": 0.7532467532467533,
+        "test_precision": 0.6904761904761905,
+        "test_recall": 0.5370370370370371,
+        "test_f1": 0.6041666666666666,
+        "test_roc_auc": 0.8074074074074075,
+        "test_pr_auc": 0.6866276638132162,
+        "confusion_matrix": [
+          [
+            87,
+            13
+          ],
+          [
+            25,
+            29
+          ]
+        ]
+      },
+      "GradientBoosting": {
+        "cv_f1_mean": 0.6216761358016032,
+        "cv_f1_std": 0.024892491135143642,
+        "test_accuracy": 0.7402597402597403,
+        "test_precision": 0.6521739130434783,
+        "test_recall": 0.5555555555555556,
+        "test_f1": 0.6,
+        "test_roc_auc": 0.8283333333333334,
+        "test_pr_auc": 0.7119876542049286,
+        "confusion_matrix": [
+          [
+            84,
+            16
+          ],
+          [
+            24,
+            30
+          ]
+        ]
+      },
+      "LogisticRegression": {
+        "cv_f1_mean": 0.6723854281128022,
+        "cv_f1_std": 0.01331869395358905,
+        "test_accuracy": 0.7337662337662337,
+        "test_precision": 0.6031746031746031,
+        "test_recall": 0.7037037037037037,
+        "test_f1": 0.6495726495726496,
+        "test_roc_auc": 0.8125925925925926,
+        "test_pr_auc": 0.6726594107811763,
+        "confusion_matrix": [
+          [
+            75,
+            25
+          ],
+          [
+            16,
+            38
+          ]
+        ]
+      }
+    },
+    "selected_metrics": {
+      "cv_f1_mean": 0.6723854281128022,
+      "cv_f1_std": 0.01331869395358905,
+      "test_accuracy": 0.7337662337662337,
+      "test_precision": 0.6031746031746031,
+      "test_recall": 0.7037037037037037,
+      "test_f1": 0.6495726495726496,
+      "test_roc_auc": 0.8125925925925926,
+      "test_pr_auc": 0.6726594107811763,
+      "confusion_matrix": [
+        [
+          75,
+          25
+        ],
+        [
+          16,
+          38
+        ]
+      ]
+    }
+  },
+  "heart_disease_task": {
+    "dataset": "UCI Cleveland Heart Disease Dataset",
+    "sample_count": 303,
+    "features": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "best_model": "RandomForest",
+    "comparison": {
+      "RandomForest": {
+        "cv_f1_mean": 0.8309396752792979,
+        "cv_f1_std": 0.0885485180560253,
+        "test_accuracy": 0.819672131147541,
+        "test_precision": 0.7619047619047619,
+        "test_recall": 0.9696969696969697,
+        "test_f1": 0.8533333333333334,
+        "test_roc_auc": 0.9145021645021645,
+        "test_pr_auc": 0.9279015356197517,
+        "confusion_matrix": [
+          [
+            18,
+            10
+          ],
+          [
+            1,
+            32
+          ]
+        ]
+      },
+      "GradientBoosting": {
+        "cv_f1_mean": 0.7860722675279006,
+        "cv_f1_std": 0.08474918544616358,
+        "test_accuracy": 0.8032786885245902,
+        "test_precision": 0.8,
+        "test_recall": 0.8484848484848485,
+        "test_f1": 0.8235294117647058,
+        "test_roc_auc": 0.8841991341991342,
+        "test_pr_auc": 0.8828315766250605,
+        "confusion_matrix": [
+          [
+            21,
+            7
+          ],
+          [
+            5,
+            28
+          ]
+        ]
+      },
+      "LogisticRegression": {
+        "cv_f1_mean": 0.8341231900553936,
+        "cv_f1_std": 0.0947751802665418,
+        "test_accuracy": 0.8032786885245902,
+        "test_precision": 0.7692307692307693,
+        "test_recall": 0.9090909090909091,
+        "test_f1": 0.8333333333333334,
+        "test_roc_auc": 0.8690476190476191,
+        "test_pr_auc": 0.8816877171578199,
+        "confusion_matrix": [
+          [
+            19,
+            9
+          ],
+          [
+            3,
+            30
+          ]
+        ]
+      }
+    },
+    "selected_metrics": {
+      "cv_f1_mean": 0.8309396752792979,
+      "cv_f1_std": 0.0885485180560253,
+      "test_accuracy": 0.819672131147541,
+      "test_precision": 0.7619047619047619,
+      "test_recall": 0.9696969696969697,
+      "test_f1": 0.8533333333333334,
+      "test_roc_auc": 0.9145021645021645,
+      "test_pr_auc": 0.9279015356197517,
+      "confusion_matrix": [
+        [
+          18,
+          10
+        ],
+        [
+          1,
+          32
+        ]
+      ]
+    }
+  }
+}

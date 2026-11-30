@@ -1,0 +1,42 @@
+# Report Validation and Submission Checklist
+
+## Deliverables
+
+| File | Status |
+|---|---|
+| `HealthTwin_AI_Final_Report.md` | Editable source prepared |
+| `HealthTwin_AI_Final_Report.docx` | OOXML package validated; 18 XML/relationship parts parse successfully; four report figures embedded |
+| `HealthTwin_AI_Final_Report.pdf` | Rendered from the formatted report HTML; 34 pages and four embedded figures confirmed |
+
+## Format and content checks
+
+- The report follows the IILM SCSE template sequence: front matter, Chapters 1–5, and `3. REFERENCES AND APPENDICES`.
+- The existing project architecture diagram was preserved. Four report-specific diagrams are included.
+- The Word document's fields and table of contents were updated and saved. Word reported 39 pages at repagination.
+- The PDF was generated using the report's A4 print styles and explicit section/page breaks. It has 34 pages; pagination differs from Word and requires final visual review before submission.
+- A page-number footer style is configured for the PDF, but the footer numbering's visual placement has not been independently confirmed.
+- The PDF's table-of-contents and list-of-tables/figures page references are marked Pending; hyperlink behavior in the PDF was not verified. Do not treat the current PDF as page-reference-final.
+- The PDF layout was visually spot-checked in the browser for readable text and table rendering. A full page-by-page review, including footer numbering, clipping, and every figure/table break, remains outstanding.
+- DOCX archive integrity, XML parsing, field presence, and embedded-image count were checked. The DOCX has not been fully proofread page by page in Word.
+
+## Evidence and scope
+
+- Test figures are the project-owner-confirmed results as of 27 November 2026: backend 64 passed, frontend 5 passed, ML service 12 passed; total 81 passed. Tests were not rerun for report production.
+- The frontend production build, Compose configuration, demo container health, and HTTP 200 checks are reported from the previously supplied verification. They were not rerun.
+- Automated software tests do not establish clinical validity, safety, fairness, regulatory compliance, or medical accuracy.
+- The current implementation is described as a software-based patient representation. No physical sensors, continuous device feed, or clinical diagnosis capability is claimed.
+- The older `docs/testing/test_execution_report.md` contains superseded counts (7 backend and 6 ML tests). The later owner-confirmed counts above are used; update the older report separately if it remains an active project record.
+- No screenshots were included, as requested. The cover uses the university name as text; no standalone institutional logo was added.
+
+## Items requiring completion or confirmation
+
+- Obtain authorized certificate wording, approval, signatures, and dates using the university-approved certificate.
+- Sign and date the candidate declaration.
+- Leave the submission date blank until confirmed.
+- Attach authentic research-paper submission evidence required by the university; no receipt or confirmation was available in the reviewed project materials.
+- Confirm student/programme details, guide name, and final report formatting with the project guide.
+- Complete final Word/PDF page-by-page review and finalize all page references before submission.
+
+## Restrictions observed
+
+No application source or configuration, database records, model artifacts, Docker services, or existing `architecture-diagram.md` were changed for report generation. Tests were not rerun.

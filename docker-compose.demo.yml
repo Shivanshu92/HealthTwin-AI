@@ -1,0 +1,89 @@
+services:
+  mongodb-demo:
+    image: mongo:7.0
+    container_name: healthtwin-demo-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: healthtwin_demo_db
+      MONGO_INITDB_ROOT_USERNAME: ${DEMO_MONGO_ROOT_USERNAME:?DEMO_MONGO_ROOT_USERNAME must be set}
+      MONGO_INITDB_ROOT_PASSWORD: ${DEMO_MONGO_ROOT_PASSWORD:?DEMO_MONGO_ROOT_PASSWORD must be set}
+      MONGO_APP_USERNAME: ${DEMO_MONGO_APP_USERNAME:?DEMO_MONGO_APP_USERNAME must be set}
+      MONGO_APP_PASSWORD: ${DEMO_MONGO_APP_PASSWORD:?DEMO_MONGO_APP_PASSWORD must be set}
+    volumes:
+      - healthtwin_ai_demo_mongodb_storage_v1:/data/db
+      - ./docker/mongo/init/01-create-app-user.sh:/docker-entrypoint-initdb.d/01-create-app-user.sh:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mongosh --quiet --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.adminCommand('ping').ok" | grep 1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - healthtwin-demo-network
+
+  ml-service-demo:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: healthtwin-demo-ml-service
+    restart: unless-stopped
+    environment:
+      PORT: "8001"
+      HOST: 0.0.0.0
+    networks:
+      - healthtwin-demo-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: healthtwin-demo-backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      SPRING_DATA_MONGODB_URI: "mongodb://${DEMO_MONGO_APP_USERNAME:?DEMO_MONGO_APP_USERNAME must be set}:${DEMO_MONGO_APP_PASSWORD:?DEMO_MONGO_APP_PASSWORD must be set}@mongodb-demo:27017/healthtwin_demo_db?authSource=healthtwin_demo_db"
+      APP_ML_SERVICE_BASE_URL: http://ml-service-demo:8001
+      APP_JWT_SECRET: ${DEMO_APP_JWT_SECRET:?DEMO_APP_JWT_SECRET must be set}
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:15173
+      APP_DEMO_ADMIN_EMAIL: ${APP_DEMO_ADMIN_EMAIL:?APP_DEMO_ADMIN_EMAIL must be set}
+      APP_DEMO_ADMIN_PASSWORD: ${APP_DEMO_ADMIN_PASSWORD:?APP_DEMO_ADMIN_PASSWORD must be set}
+      APP_DEMO_DOCTOR_EMAIL: ${APP_DEMO_DOCTOR_EMAIL:?APP_DEMO_DOCTOR_EMAIL must be set}
+      APP_DEMO_DOCTOR_PASSWORD: ${APP_DEMO_DOCTOR_PASSWORD:?APP_DEMO_DOCTOR_PASSWORD must be set}
+      APP_DEMO_PATIENT_ONE_EMAIL: ${APP_DEMO_PATIENT_ONE_EMAIL:?APP_DEMO_PATIENT_ONE_EMAIL must be set}
+      APP_DEMO_PATIENT_ONE_PASSWORD: ${APP_DEMO_PATIENT_ONE_PASSWORD:?APP_DEMO_PATIENT_ONE_PASSWORD must be set}
+      APP_DEMO_PATIENT_TWO_EMAIL: ${APP_DEMO_PATIENT_TWO_EMAIL:?APP_DEMO_PATIENT_TWO_EMAIL must be set}
+      APP_DEMO_PATIENT_TWO_PASSWORD: ${APP_DEMO_PATIENT_TWO_PASSWORD:?APP_DEMO_PATIENT_TWO_PASSWORD must be set}
+    depends_on:
+      mongodb-demo:
+        condition: service_healthy
+      ml-service-demo:
+        condition: service_started
+    networks:
+      - healthtwin-demo-network
+
+  frontend-demo:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: healthtwin-demo-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:15173:80"
+    depends_on:
+      - backend
+    networks:
+      - healthtwin-demo-network
+
+networks:
+  healthtwin-demo-network:
+    name: healthtwin_ai_demo_network_v1
+    driver: bridge
+
+volumes:
+  healthtwin_ai_demo_mongodb_storage_v1:
+    name: healthtwin_ai_demo_mongodb_storage_v1
+    driver: local

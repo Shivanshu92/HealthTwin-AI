@@ -1,0 +1,81 @@
+# Compiled class file
+*.class
+target/
+
+# Log files
+*.log
+logs/
+
+# Package files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual environments & Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Node & Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Environment & Sensitive Credentials
+.env
+.env.production
+.env.*
+*.env
+!.env.example
+!.env.demo.example
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.properties
+application-secrets.yml
+application-secrets.yaml
+.ssh/
+
+# Local database files and dumps
+mongo_data/
+**/mongo_data/
+*.bson
+*.bson.gz
+*.wt
+mongod.lock
+storage.bson
+*.dump
+*.dump.gz
+*.archive
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+
+# Private keys and local certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
